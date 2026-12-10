@@ -12,7 +12,7 @@ from apscheduler.triggers.cron import CronTrigger
 from enum import Enum
 
 from app.schemas import Response
-from app.schemas.types import MediaType
+from app.schemas.types import MediaType, MediaSource
 from app.core.context import MediaInfo
 from app.core.meta.metabase import MetaBase
 from app.chain.download import DownloadChain
@@ -83,7 +83,7 @@ class DoubanRankPlus(_PluginBase):
     # 插件图标
     plugin_icon = "https://raw.githubusercontent.com/boeto/MoviePilot-Plugins/main/icons/DouBanRankPlus.png"
     # 插件版本
-    plugin_version = "2.0.0"
+    plugin_version = "2.0.1"
     # 插件作者
     plugin_author = "boeto"
     # 作者主页
@@ -1562,7 +1562,8 @@ class DoubanRankPlus(_PluginBase):
                                 )
                                 mediainfo = self.chain.recognize_media(
                                     meta=meta,
-                                    tmdbid=tmdb_id,
+                                    media_source=MediaSource.TMDB,
+                                    media_id=str(tmdb_id) if tmdb_id else None,
                                     mtype=meta.type,  # 直接使用类型查询tmdb详情
                                 )
 
@@ -1587,7 +1588,8 @@ class DoubanRankPlus(_PluginBase):
                             )
                             mediainfo = self.chain.recognize_media(
                                 meta=meta,
-                                doubanid=douban_id,
+                                media_source=MediaSource.Douban,
+                                media_id=str(douban_id),
                             )
                             if not mediainfo:
                                 logger.warn(
@@ -1871,7 +1873,8 @@ class DoubanRankPlus(_PluginBase):
             title=mediainfo.title,
             year=mediainfo.year,
             mtype=mediainfo.type,
-            tmdbid=mediainfo.tmdb_id,
+            media_source=mediainfo.media_source,
+            media_id=str(mediainfo.media_id) if mediainfo.media_id else None,
             season=season,
             exist_ok=True,
             username=self.plugin_name,
