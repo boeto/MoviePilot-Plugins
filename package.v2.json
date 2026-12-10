@@ -20,11 +20,12 @@
     "name": "豆瓣榜单订阅Plus",
     "description": "豆瓣热门榜单增强版",
     "labels": "订阅",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "icon": "https://raw.githubusercontent.com/boeto/MoviePilot-Plugins/main/icons/DouBanRankPlus.png",
     "author": "boeto",
     "level": 2,
     "history": {
-      "v2.0.0": "update: 更新接口类型适配"
+      "v2.0.0": "update: 更新接口类型适配",
+      "v2.0.1": "fix: 适配 MoviePilot V3 媒体识别接口（media_source/media_id）"
     }}
 }
